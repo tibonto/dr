@@ -3562,7 +3562,7 @@ ecsel-dr-DF:has_lots rdf:type owl:ObjectProperty ;
                      rdfs:domain dr:Product ,
                                  ecsel-dr-DF:Location ,
                                  ecsel-dr-DF:Supply_Chain ;
-                     rdfs:range ecsel-dr-DF:Lot ;
+                     rdfs:range <http://www.w3id.org/ecsel-dr/#Lot> ;
                      rdfs:label "has lots"@en .
 
 
@@ -3642,7 +3642,7 @@ ecsel-dr-DF:has_product_aggregates rdf:type owl:ObjectProperty ;
 ecsel-dr-DF:has_product_type rdf:type owl:ObjectProperty ;
                              rdfs:subPropertyOf owl:topObjectProperty ;
                              rdf:type owl:FunctionalProperty ;
-                             rdfs:domain ecsel-dr-DF:Lot ;
+                             rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ;
                              rdfs:range dr:Product ;
                              rdfs:label "has product type"@en .
 
@@ -3661,7 +3661,7 @@ ecsel-dr-DF:has_route rdf:type owl:ObjectProperty ;
                       rdfs:subPropertyOf owl:topObjectProperty ;
                       rdf:type owl:FunctionalProperty ;
                       rdfs:domain dr:Product ;
-                      rdfs:range ecsel-dr-DF:Route ;
+                      rdfs:range <http://www.w3id.org/ecsel-dr/#Route> ;
                       rdfs:label "has route"@en .
 
 
@@ -3731,7 +3731,7 @@ ecsel-dr-DF:is_fulfilled_by rdf:type owl:ObjectProperty ;
                             rdfs:subPropertyOf owl:topObjectProperty ;
                             rdf:type owl:FunctionalProperty ;
                             rdfs:domain dr:Order ;
-                            rdfs:range ecsel-dr-DF:Lot ;
+                            rdfs:range <http://www.w3id.org/ecsel-dr/#Lot> ;
                             rdfs:label "is fulfilled by"@en .
 
 
@@ -4182,7 +4182,7 @@ ecsel-dr-GDM:isDefinedByRecipeEquipmentConfig rdf:type owl:ObjectProperty ;
 ###  http://www.w3id.org/ecsel-dr-GDM#isDefinedByRoute
 ecsel-dr-GDM:isDefinedByRoute rdf:type owl:ObjectProperty ;
                               rdfs:domain ecsel-dr-GDM:Route_Sequence ;
-                              rdfs:range ecsel-dr-GDM:Route .
+                              rdfs:range <http://www.w3id.org/ecsel-dr/#Route> .
 
 
 ###  http://www.w3id.org/ecsel-dr-GDM#isLocatedInLocation
@@ -4246,7 +4246,7 @@ ecsel-dr-GDM:isSpecifiedByRouteSequence rdf:type owl:ObjectProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-GDM#isUsingRoute
 ecsel-dr-GDM:isUsingRoute rdf:type owl:ObjectProperty ;
-                          rdfs:range ecsel-dr-GDM:Route .
+                          rdfs:range <http://www.w3id.org/ecsel-dr/#Route> .
 
 
 ###  http://www.w3id.org/ecsel-dr-GDM#is_restricted_by_kanban
@@ -6486,7 +6486,7 @@ Moreover, there are additional parameters for most types of PLANNING PROCESS."""
 
 ###  http://www.w3id.org/ecsel-dr-Planning#has_operations
 ecsel-dr-Planning:has_operations rdf:type owl:ObjectProperty ;
-                                 rdfs:domain ecsel-dr-Planning:Route ;
+                                 rdfs:domain <http://www.w3id.org/ecsel-dr/#Route> ;
                                  rdfs:range ecsel-dr-Planning:Macro_Operation ;
                                  rdfs:label "has operations"@en .
 
@@ -7476,7 +7476,7 @@ ecsel-dr-SO:has_fab rdf:type owl:ObjectProperty ;
 ecsel-dr-SO:has_lot rdf:type owl:ObjectProperty ;
                     owl:inverseOf ecsel-dr-SO:is_lot_of ;
                     rdfs:domain ecsel-dr-SO:Lot_Event ;
-                    rdfs:range ecsel-dr-SO:Lot ;
+                    rdfs:range <http://www.w3id.org/ecsel-dr/#Lot> ;
                     rdfs:label "has lot"@en .
 
 
@@ -7485,7 +7485,7 @@ ecsel-dr-SO:has_lot_event rdf:type owl:ObjectProperty ;
                           owl:inverseOf ecsel-dr-SO:is_lot_event_of ;
                           rdfs:domain [ rdf:type owl:Class ;
                                         owl:unionOf ( ecsel-dr-SO:Current_WIP
-                                                      ecsel-dr-SO:Lot
+                                                      <http://www.w3id.org/ecsel-dr/#Lot>
                                                     )
                                       ] ;
                           rdfs:range ecsel-dr-SO:Lot_Event ;
@@ -7601,14 +7601,14 @@ ecsel-dr-SO:has_route rdf:type owl:ObjectProperty ;
                       owl:inverseOf ecsel-dr-SO:is_route_of ;
                       rdfs:domain ecsel-dr-SO:Product_Level_3 ,
                                   [ rdf:type owl:Class ;
-                                    owl:unionOf ( ecsel-dr-SO:Lot
+                                    owl:unionOf ( <http://www.w3id.org/ecsel-dr/#Lot>
                                                   ecsel-dr-SO:Operation
                                                   ecsel-dr-SO:Process_Flow
                                                   ecsel-dr-SO:Simulation_Part
                                                   ecsel-dr-SO:Technology
                                                 )
                                   ] ;
-                      rdfs:range ecsel-dr-SO:Route ,
+                      rdfs:range <http://www.w3id.org/ecsel-dr/#Route> ,
                                  ecsel-dr-SO:Simulation_Route ;
                       rdfs:label "has route"@en .
 
@@ -9704,7 +9704,7 @@ ecsel-dr-DF:has_order_position_value rdf:type owl:DatatypeProperty ;
 ###  http://www.w3id.org/ecsel-dr-DF#lot_ID
 ecsel-dr-DF:lot_ID rdf:type owl:DatatypeProperty ;
                    rdfs:subPropertyOf owl:topDataProperty ;
-                   rdfs:domain ecsel-dr-DF:Lot ;
+                   rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ;
                    rdfs:range rdfs:Literal ;
                    rdfs:label "lot ID"@en .
 
@@ -9712,7 +9712,7 @@ ecsel-dr-DF:lot_ID rdf:type owl:DatatypeProperty ;
 ###  http://www.w3id.org/ecsel-dr-DF#lot_end_date
 ecsel-dr-DF:lot_end_date rdf:type owl:DatatypeProperty ;
                          rdfs:subPropertyOf owl:topDataProperty ;
-                         rdfs:domain ecsel-dr-DF:Lot ;
+                         rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ;
                          rdfs:range xsd:dateTime ;
                          rdfs:label "lot end date"@en .
 
@@ -9720,7 +9720,7 @@ ecsel-dr-DF:lot_end_date rdf:type owl:DatatypeProperty ;
 ###  http://www.w3id.org/ecsel-dr-DF#lot_name
 ecsel-dr-DF:lot_name rdf:type owl:DatatypeProperty ;
                      rdfs:subPropertyOf owl:topDataProperty ;
-                     rdfs:domain ecsel-dr-DF:Lot ;
+                     rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ;
                      rdfs:range rdfs:Literal ;
                      rdfs:label "lot name"@en .
 
@@ -9728,7 +9728,7 @@ ecsel-dr-DF:lot_name rdf:type owl:DatatypeProperty ;
 ###  http://www.w3id.org/ecsel-dr-DF#lot_start_date
 ecsel-dr-DF:lot_start_date rdf:type owl:DatatypeProperty ;
                            rdfs:subPropertyOf owl:topDataProperty ;
-                           rdfs:domain ecsel-dr-DF:Lot ;
+                           rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ;
                            rdfs:range xsd:dateTime ;
                            rdfs:label "lot start date"@en .
 
@@ -10539,7 +10539,7 @@ ecsel-dr-GDM:hasProductLevel4ID rdf:type owl:DatatypeProperty ,
                                             ecsel-dr-GDM:Demand_Snapshot ,
                                             ecsel-dr-GDM:Demand_Trace ,
                                             ecsel-dr-GDM:Lot_State ,
-                                            ecsel-dr-GDM:Route ,
+                                            <http://www.w3id.org/ecsel-dr/#Route> ,
                                             ecsel-dr-GDM:Target_WIP ;
                                 rdfs:range xsd:string ;
                                 rdfs:comment "Name of the product in the highest granularity" .
@@ -10640,7 +10640,7 @@ ecsel-dr-GDM:hasRevenuePerUnit rdf:type owl:DatatypeProperty ;
 ###  http://www.w3id.org/ecsel-dr-GDM#hasRouteID
 ecsel-dr-GDM:hasRouteID rdf:type owl:DatatypeProperty ,
                                  owl:FunctionalProperty ;
-                        rdfs:domain ecsel-dr-GDM:Route ;
+                        rdfs:domain <http://www.w3id.org/ecsel-dr/#Route> ;
                         rdfs:range xsd:string ;
                         rdfs:comment "Name of route (usually equals product names requiring the route)" .
 
@@ -10649,7 +10649,7 @@ ecsel-dr-GDM:hasRouteID rdf:type owl:DatatypeProperty ,
 ecsel-dr-GDM:hasRouteSequenceID rdf:type owl:DatatypeProperty ,
                                          owl:FunctionalProperty ;
                                 rdfs:domain ecsel-dr-GDM:Lot_State ,
-                                            ecsel-dr-GDM:Route ,
+                                            <http://www.w3id.org/ecsel-dr/#Route> ,
                                             ecsel-dr-GDM:Route_Sequence ,
                                             ecsel-dr-GDM:Time_Constraint ;
                                 rdfs:range xsd:integer ,
@@ -11427,7 +11427,7 @@ ecsel-dr-GDM:product_level_4_ID rdf:type owl:DatatypeProperty ,
                                             ecsel-dr-GDM:Demand_Snapshot ,
                                             ecsel-dr-GDM:Demand_Trace ,
                                             ecsel-dr-GDM:Lot_State ,
-                                            ecsel-dr-GDM:Route ,
+                                            <http://www.w3id.org/ecsel-dr/#Route> ,
                                             ecsel-dr-GDM:Target_WIP ;
                                 rdfs:range xsd:string ;
                                 rdfs:comment "Name of the product in the highest granularity" .
@@ -11535,7 +11535,7 @@ ecsel-dr-GDM:revenue_per_unit rdf:type owl:DatatypeProperty ;
 ###  http://www.w3id.org/ecsel-dr-GDM#route_ID
 ecsel-dr-GDM:route_ID rdf:type owl:DatatypeProperty ,
                                owl:FunctionalProperty ;
-                      rdfs:domain ecsel-dr-GDM:Route ;
+                      rdfs:domain <http://www.w3id.org/ecsel-dr/#Route> ;
                       rdfs:range xsd:string ;
                       rdfs:comment "Name of route (usually equals product names requiring the route)" .
 
@@ -11544,7 +11544,7 @@ ecsel-dr-GDM:route_ID rdf:type owl:DatatypeProperty ,
 ecsel-dr-GDM:route_sequence_ID rdf:type owl:DatatypeProperty ,
                                         owl:FunctionalProperty ;
                                rdfs:domain ecsel-dr-GDM:Lot_State ,
-                                           ecsel-dr-GDM:Route ,
+                                           <http://www.w3id.org/ecsel-dr/#Route> ,
                                            ecsel-dr-GDM:Route_Sequence ,
                                            ecsel-dr-GDM:Time_Constraint ;
                                rdfs:range xsd:integer ,
@@ -13436,7 +13436,7 @@ ecsel-dr-SO:enter_main_quantity rdf:type owl:DatatypeProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-SO#enter_state
 ecsel-dr-SO:enter_state rdf:type owl:DatatypeProperty ;
-                        rdfs:domain ecsel-dr-SO:Lot ,
+                        rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ,
                                     ecsel-dr-SO:Lot_Event ;
                         rdfs:range xsd:dateTime ;
                         rdfs:comment "Lot Event: Time state is entered"@en ,
@@ -13578,7 +13578,7 @@ ecsel-dr-SO:leave_main_quantity rdf:type owl:DatatypeProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-SO#leave_state
 ecsel-dr-SO:leave_state rdf:type owl:DatatypeProperty ;
-                        rdfs:domain ecsel-dr-SO:Lot ,
+                        rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ,
                                     ecsel-dr-SO:Lot_Event ;
                         rdfs:range xsd:dateTime ;
                         rdfs:comment "Lot Event: Time state is finished"@en ,
@@ -13597,7 +13597,7 @@ ecsel-dr-SO:load_time_wait rdf:type owl:DatatypeProperty ;
 ###  http://www.w3id.org/ecsel-dr-SO#lot_ID
 ecsel-dr-SO:lot_ID rdf:type owl:DatatypeProperty ;
                    rdfs:domain ecsel-dr-SO:Current_WIP ,
-                               ecsel-dr-SO:Lot ,
+                               <http://www.w3id.org/ecsel-dr/#Lot> ,
                                ecsel-dr-SO:Lot_Event ;
                    rdfs:range xsd:string ;
                    rdfs:comment "Current WIP: PK; FK; Name of Lot"@en ,
@@ -13608,7 +13608,7 @@ ecsel-dr-SO:lot_ID rdf:type owl:DatatypeProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-SO#lot_due_date
 ecsel-dr-SO:lot_due_date rdf:type owl:DatatypeProperty ;
-                         rdfs:domain ecsel-dr-SO:Lot ;
+                         rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ;
                          rdfs:range xsd:dateTime ;
                          rdfs:comment "Lot Event: Date customer needs the lot delivered (DD.MM.YYYY hh:mm:ss)"@en ,
                                       "Lot: Date customer needs the lot delivered (DD.MM.YYYY hh:mm:ss)"@en ;
@@ -13617,7 +13617,7 @@ ecsel-dr-SO:lot_due_date rdf:type owl:DatatypeProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-SO#lot_owner
 ecsel-dr-SO:lot_owner rdf:type owl:DatatypeProperty ;
-                      rdfs:domain ecsel-dr-SO:Lot ,
+                      rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ,
                                   ecsel-dr-SO:Lot_Event ;
                       rdfs:range xsd:string ;
                       rdfs:label "lot owner"@en .
@@ -13625,7 +13625,7 @@ ecsel-dr-SO:lot_owner rdf:type owl:DatatypeProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-SO#lot_size_amount
 ecsel-dr-SO:lot_size_amount rdf:type owl:DatatypeProperty ;
-                            rdfs:domain ecsel-dr-SO:Lot ,
+                            rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ,
                                         ecsel-dr-SO:Lot_Event ;
                             rdfs:range xsd:integer ;
                             rdfs:comment "Lot Event: Amount of units in the lot"@en ,
@@ -13714,7 +13714,7 @@ ecsel-dr-SO:number_of_products rdf:type owl:DatatypeProperty ;
 ###  http://www.w3id.org/ecsel-dr-SO#operation_ID
 ecsel-dr-SO:operation_ID rdf:type owl:DatatypeProperty ;
                          rdfs:domain ecsel-dr-SO:Operation ,
-                                     ecsel-dr-SO:Route ;
+                                     <http://www.w3id.org/ecsel-dr/#Route> ;
                          rdfs:range xsd:string ;
                          rdfs:comment "FK; Name of operation"@en ;
                          rdfs:label "operation ID"@en .
@@ -13779,7 +13779,7 @@ ecsel-dr-SO:plant_name rdf:type owl:DatatypeProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-SO#priority
 ecsel-dr-SO:priority rdf:type owl:DatatypeProperty ;
-                     rdfs:domain ecsel-dr-SO:Lot ,
+                     rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ,
                                  ecsel-dr-SO:Lot_Event ;
                      rdfs:range xsd:integer ;
                      rdfs:comment "Current WIP: Priority of the lot"@en ;
@@ -13805,7 +13805,7 @@ ecsel-dr-SO:product_level_2_ID rdf:type owl:DatatypeProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-SO#product_level_3
 ecsel-dr-SO:product_level_3 rdf:type owl:DatatypeProperty ;
-                            rdfs:domain ecsel-dr-SO:Lot ,
+                            rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ,
                                         ecsel-dr-SO:Lot_Event ;
                             rdfs:range xsd:string ;
                             rdfs:comment "Lot Event: FK; Name of product level 3 lot belongs to"@en ,
@@ -13819,13 +13819,13 @@ ecsel-dr-SO:product_level_3_pseudonym rdf:type owl:DatatypeProperty ;
                                                   ecsel-dr-SO:Cycle_Time_Commitment ,
                                                   ecsel-dr-SO:Delivery_Commitment ,
                                                   ecsel-dr-SO:Demand_Snapshot ,
-                                                  ecsel-dr-SO:Lot ,
+                                                  <http://www.w3id.org/ecsel-dr/#Lot> ,
                                                   ecsel-dr-SO:Lot_Event ,
                                                   ecsel-dr-SO:Lot_Size ,
                                                   ecsel-dr-SO:Operation ,
                                                   ecsel-dr-SO:Product_Level_3 ,
                                                   ecsel-dr-SO:Release_Plan ,
-                                                  ecsel-dr-SO:Route ;
+                                                  <http://www.w3id.org/ecsel-dr/#Route> ;
                                       rdfs:range xsd:string ;
                                       rdfs:comment "Demand: PK; Associated PL3"@en ,
                                                    "Product Level 3: PK; Name of the product in level 3"@en ,
@@ -13917,7 +13917,7 @@ ecsel-dr-SO:robot_unloading_time rdf:type owl:DatatypeProperty ;
 ###  http://www.w3id.org/ecsel-dr-SO#route_name
 ecsel-dr-SO:route_name rdf:type owl:DatatypeProperty ;
                        rdfs:domain ecsel-dr-SO:Product_Level_3 ,
-                                   ecsel-dr-SO:Route ;
+                                   <http://www.w3id.org/ecsel-dr/#Route> ;
                        rdfs:range xsd:string ;
                        rdfs:comment "Name of route (usually equals product names requiring the route)"@en ;
                        rdfs:label "route name"@en .
@@ -13925,7 +13925,7 @@ ecsel-dr-SO:route_name rdf:type owl:DatatypeProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-SO#route_position
 ecsel-dr-SO:route_position rdf:type owl:DatatypeProperty ;
-                           rdfs:domain ecsel-dr-SO:Lot ,
+                           rdfs:domain <http://www.w3id.org/ecsel-dr/#Lot> ,
                                        ecsel-dr-SO:Lot_Event ;
                            rdfs:range xsd:integer ;
                            rdfs:comment "Lot Event: FK; Sequential number of the operation lot has entered"@en ,
@@ -13967,7 +13967,7 @@ ecsel-dr-SO:scrapping_test rdf:type owl:DatatypeProperty ;
 
 ###  http://www.w3id.org/ecsel-dr-SO#sequence_number
 ecsel-dr-SO:sequence_number rdf:type owl:DatatypeProperty ;
-                            rdfs:domain ecsel-dr-SO:Route ;
+                            rdfs:domain <http://www.w3id.org/ecsel-dr/#Route> ;
                             rdfs:range xsd:integer ;
                             rdfs:comment "Lot Event: FK; Sequential number of the operation lot has entered"@en ,
                                          "Lot State: FK; Sequential number of the operation lot has entered"@en ,
@@ -14131,6 +14131,13 @@ ecsel-dr-SO:workforce rdf:type owl:DatatypeProperty ;
                       rdfs:range xsd:integer ;
                       rdfs:comment "Shift: Overall number of operational workers assigned to the shift"@en ;
                       rdfs:label "workforce"@en .
+
+
+###  http://www.w3id.org/ecsel-dr/Semiconductor_Production#wafer_identificator
+<http://www.w3id.org/ecsel-dr/Semiconductor_Production#wafer_identificator> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:domain <http://www.w3id.org/ecsel-dr/Semiconductor_Production#Wafer> ;
+                                                                            rdfs:range xsd:string ;
+                                                                            rdfs:label "wafer identificator"@en .
 
 
 #################################################################
@@ -19930,7 +19937,7 @@ ecsel-dr-DF:Demand_Priority rdf:type owl:Class ;
 
 ###  http://www.w3id.org/ecsel-dr-DF#Engineering_Lot
 ecsel-dr-DF:Engineering_Lot rdf:type owl:Class ;
-                            rdfs:subClassOf ecsel-dr-DF:Lot ;
+                            rdfs:subClassOf <http://www.w3id.org/ecsel-dr/#Lot> ;
                             owl:disjointWith ecsel-dr-DF:Productive_Lot ;
                             rdfs:comment "An engineering lot requires additional process development efforts and special attention during the production flow. Engineering lots have various functions, thus several engineering lot types can be differentiated." ;
                             rdfs:label "Engineering Lot"@en .
@@ -20003,13 +20010,6 @@ LOCATIONS are fundamental to managing supply chain efficiency, tracking material
                      rdfs:label "Location" .
 
 
-###  http://www.w3id.org/ecsel-dr-DF#Lot
-ecsel-dr-DF:Lot rdf:type owl:Class ;
-                owl:equivalentClass ecsel-dr-SO:Lot ;
-                rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
-                rdfs:comment "A lot is a set of wafers, substrates or modules that travel together through the FE or BE fab in order to fulfill a certain order." .
-
-
 ###  http://www.w3id.org/ecsel-dr-DF#Order_Position
 ecsel-dr-DF:Order_Position rdf:type owl:Class ;
                            rdfs:subClassOf dr:Supply_Chain_Lobe ;
@@ -20068,7 +20068,7 @@ ecsel-dr-DF:Production_Strategy rdf:type owl:Class ;
 
 ###  http://www.w3id.org/ecsel-dr-DF#Productive_Lot
 ecsel-dr-DF:Productive_Lot rdf:type owl:Class ;
-                           rdfs:subClassOf ecsel-dr-DF:Lot ;
+                           rdfs:subClassOf <http://www.w3id.org/ecsel-dr/#Lot> ;
                            rdfs:comment "A productive lot is created to fulfill a customer demand. The production process is carried out as it is defined during the production development phase." ;
                            rdfs:label "Productive Lot"@en .
 
@@ -20092,15 +20092,6 @@ ecsel-dr-DF:Requested_Delivery_Date rdf:type owl:Class ;
                                     rdfs:subClassOf ecsel-dr-DF:Date ;
                                     rdfs:comment "The RDD is the point in time when the customer wants to get the order." ;
                                     rdfs:label "Requested Delivery Date"@en .
-
-
-###  http://www.w3id.org/ecsel-dr-DF#Route
-ecsel-dr-DF:Route rdf:type owl:Class ;
-                  owl:equivalentClass ecsel-dr-Planning:Route ,
-                                      ecsel-dr-SO:Route ;
-                  rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
-                  rdfs:comment "Additional lobes: Semiconductor Production"@en ,
-                               "The term route can be considered on different levels. In the present situation, a route is associated with a product and describes its production flow on the production network level." .
 
 
 ###  http://www.w3id.org/ecsel-dr-DF#Split_Delivery
@@ -20580,13 +20571,6 @@ ecsel-dr-GDM:Remove_Equipment rdf:type owl:Class ;
                               rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
                               rdfs:label "Remove Equipment"@en ;
                               skos:definition "The process of decommissioning, disassembling, relocating, or retiring a specific piece of equipment or machinery from its active role within the semiconductor supply chain. This process is typically conducted as part of equipment upgrades, capacity realignments, technology migrations, maintenance workflows, or end-of-life management to optimize operational efficiency, adapt to evolving technology requirements, or meet business objectives." .
-
-
-###  http://www.w3id.org/ecsel-dr-GDM#Route
-ecsel-dr-GDM:Route rdf:type owl:Class ;
-                   rdfs:subClassOf dr:Process_Lobe ;
-                   rdfs:comment "Route name. Define the route that produces a product. Order of production steps for one product" ;
-                   rdfs:label "Route" .
 
 
 ###  http://www.w3id.org/ecsel-dr-GDM#Route_Sequence
@@ -22614,12 +22598,6 @@ ecsel-dr-Planning:Resource_Compatibility_Constraints rdf:type owl:Class ;
                                                      rdfs:label "Resource Compatibility Constraints"@en .
 
 
-###  http://www.w3id.org/ecsel-dr-Planning#Route
-ecsel-dr-Planning:Route rdf:type owl:Class ;
-                        rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
-                        rdfs:comment "Additional lobe: Planning"@en .
-
-
 ###  http://www.w3id.org/ecsel-dr-Planning#Semi_Automated
 ecsel-dr-Planning:Semi_Automated rdf:type owl:Class ;
                                  rdfs:subClassOf ecsel-dr-Planning:Decision_Maker_Type ;
@@ -24150,13 +24128,6 @@ ecsel-dr-SO:Lithography rdf:type owl:Class ;
                         rdfs:label "Lithography"@en .
 
 
-###  http://www.w3id.org/ecsel-dr-SO#Lot
-ecsel-dr-SO:Lot rdf:type owl:Class ;
-                rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
-                rdfs:comment "The Lot represents manufacturing unit (e.g. in the semicondutor industry in Frontend this often consists of 25 or 50 wafers)."@en ;
-                rdfs:label "Lot"@en .
-
-
 ###  http://www.w3id.org/ecsel-dr-SO#Lot_Event
 ecsel-dr-SO:Lot_Event rdf:type owl:Class ;
                       rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
@@ -24348,13 +24319,6 @@ ecsel-dr-SO:Rocket rdf:type owl:Class ;
                    rdfs:label "Rocket"@en .
 
 
-###  http://www.w3id.org/ecsel-dr-SO#Route
-ecsel-dr-SO:Route rdf:type owl:Class ;
-                  rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
-                  rdfs:comment "The master entity “Route” describes the structure of a workflow out of operations. Every product uses a specific route in its value stream, i.e. the complete sequence of operations with all mandatory and optional operations necessary to complete the product. A route makes use of the single operations. (workflow descriptive master entity)"@en ;
-                  rdfs:label "Route"@en .
-
-
 ###  http://www.w3id.org/ecsel-dr-SO#Shift
 ecsel-dr-SO:Shift rdf:type owl:Class ;
                   rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
@@ -24466,6 +24430,34 @@ ecsel-dr-SO:Workshop rdf:type owl:Class ;
                      rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
                      rdfs:comment "The overall organizational working structures within the fabs is described in the entity “Workshop” (master entity)"@en ;
                      rdfs:label "Workshop"@en .
+
+
+###  http://www.w3id.org/ecsel-dr/#Lot
+<http://www.w3id.org/ecsel-dr/#Lot> rdf:type owl:Class ;
+                                    rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
+                                    rdfs:comment "A lot is a set of wafers, substrates or modules that travel together through the FE or BE fab in order to fulfill a certain order." ,
+                                                 "The Lot represents manufacturing unit (e.g. in the semicondutor industry in Frontend this often consists of 25 or 50 wafers)."@en ;
+                                    rdfs:label "Lot"@en .
+
+
+###  http://www.w3id.org/ecsel-dr/#Route
+<http://www.w3id.org/ecsel-dr/#Route> rdf:type owl:Class ;
+                                      rdfs:subClassOf dr:Process_Lobe ,
+                                                      dr:Semiconductor_Production_Lobe ;
+                                      rdfs:comment "Additional lobe: Planning"@en ,
+                                                   "Additional lobes: Semiconductor Production"@en ,
+                                                   "Route name. Define the route that produces a product. Order of production steps for one product" ,
+                                                   "The master entity “Route” describes the structure of a workflow out of operations. Every product uses a specific route in its value stream, i.e. the complete sequence of operations with all mandatory and optional operations necessary to complete the product. A route makes use of the single operations. (workflow descriptive master entity)"@en ,
+                                                   "The term route can be considered on different levels. In the present situation, a route is associated with a product and describes its production flow on the production network level." ;
+                                      rdfs:label "Route"@en ,
+                                                 "Route" .
+
+
+###  http://www.w3id.org/ecsel-dr/Semiconductor_Production#Wafer
+<http://www.w3id.org/ecsel-dr/Semiconductor_Production#Wafer> rdf:type owl:Class ;
+                                                              rdfs:subClassOf dr:Semiconductor_Production_Lobe ;
+                                                              rdfs:label "Wafer"@en ;
+                                                              skos:definition "Thin, circular semiconductor material which is the substrate for semiconductor manufacturing. Different types of substrate material are Silicon, Silicon Carbide or Gallium Nitride."@en .
 
 
 ###  http://www.w3id.org/ecsel-dr/quality/Assembly_Lot
